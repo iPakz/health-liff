@@ -88,7 +88,6 @@ const fmt = (v, k) => { if (v == null) return "–"; if (k && S.d) { const n = M
 const ICON = {
   back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
   go:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
-  sound:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
   star:'<svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>'
 };
 
@@ -139,7 +138,7 @@ const P = {};
 
 P.home = () => {
   const head = summ("headline"), ap = nextAppt(), bp = bpRecent();
-  const link = { sugar:"sugar", blood:"blood", lipid:"food", bp:"bp", kidney:"detail", liver:"detail" };
+  const link = { sugar:"sugar", blood:"blood", lipid:"lipid", bp:"bp", kidney:"detail", liver:"detail" };
   const name = { sugar:"น้ำตาล", blood:"เลือด", lipid:"ไขมัน", bp:"ความดัน", kidney:"ไต", liver:"ตับ" };
   const rows = S.d.summary.filter(s => s.key !== "headline" && name[s.key]);
   const days = ap ? Math.round((pd(ap.date) - new Date(new Date().toDateString())) / 864e5) : null;
@@ -147,28 +146,17 @@ P.home = () => {
     <div style="display:flex;align-items:flex-start;gap:12px"><div style="flex:1">
       <div class="sub">ดูแลสุขภาพ</div><h1>สวัสดีครับ</h1>
       <div class="sub">ผลเลือดล่าสุด ${thdl(lastLabDate())}</div></div>
-      ${"speechSynthesis" in window ? `<button class="btn ghost" id="speak" style="min-height:52px;font-size:17px;gap:6px">${ICON.sound}ฟังเสียง</button>` : ""}
     </div>
     ${head ? `<div class="hero ${esc(head.status)}">${ICON.star}<div><div class="t1">${esc(head.label)}</div><div class="t2">${esc(head.text)}</div></div></div>` : ""}
     <div class="sub" style="font-weight:700;color:var(--ink);font-size:21px">ข้อมูลสุขภาพตอนนี้</div>
     ${rows.map(s => `<a class="row" href="#" data-go="${link[s.key]}"><div class="grow"><b>${name[s.key]}</b>${s.key==="bp"&&bp?` <span style="font-weight:800">${bp.sys}/${bp.dia}</span>`:""}<div>${esc(s.text)}</div></div>${chip(s.status, s.label)}<span class="arrow">${ICON.go}</span></a>`).join("")}
-    <a class="row" href="#" data-go="exercise"><div class="grow"><b>ขยับร่างกาย</b><div>เดินวันละ 30 นาที</div></div><span class="arrow">${ICON.go}</span></a>
+    <a class="row" href="#" data-go="exercise"><div class="grow"><b>ขยับร่างกาย</b><div>เดินเร็วรวม 150 นาทีต่อสัปดาห์ · ฝึกทรงตัว</div></div><span class="arrow">${ICON.go}</span></a>
     <a class="card" href="#" data-go="appt" style="flex-direction:row;align-items:center">
       <div style="flex:1"><h2>นัดหมอครั้งหน้า</h2><div class="txt">${ap ? `${thdl(ap.date)}${ap.time ? " · "+esc(ap.time)+" น." : ""}<br><b>${days === 0 ? "วันนี้" : "อีก "+days+" วัน"}</b>` : `<span class="muted">ยังไม่ได้ใส่วันนัด</span>`}</div></div><span class="arrow">${ICON.go}</span></a>
     <button class="btn ghost" data-go="detail">ดูผลแบบละเอียด</button>
     ${S.me.role === "admin" ? `<button class="btn ghost" data-go="admin" style="border-style:dashed">สำหรับผู้ดูแล</button>` : ""}
     <div class="foot">ข้อมูลนี้ช่วยดูแลตัวเอง ไม่ใช่การวินิจฉัย · ปรับยาตามที่หมอสั่งเท่านั้น</div>
   </div>`;
-};
-P.home.after = () => {
-  const b = document.getElementById("speak"); if (!b) return;
-  b.onclick = () => {
-    const head = summ("headline");
-    const name = { sugar:"น้ำตาล", blood:"เลือด", lipid:"ไขมัน", bp:"ความดัน", kidney:"ไต", liver:"ตับ" };
-    const t = [ "สวัสดีครับ", head ? head.label + " " + head.text : "",
-      ...S.d.summary.filter(s => name[s.key]).map(s => name[s.key] + " " + s.text) ].join(" ... ");
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "th-TH"; u.rate = 0.9; speechSynthesis.speak(u);
-  };
 };
 
 P.sugar = () => {
@@ -182,7 +170,7 @@ P.sugar = () => {
     <div class="card"><h2>${Math.min(5, series("HbA1c").length)} ครั้งล่าสุด</h2>${bars(series("HbA1c").slice(-5), { k:"HbA1c", ref:7, refLabel:"7% (เป้าทั่วไปของ ADA)" })}</div>
     ${f ? `<div class="card"><div class="muted">น้ำตาลตอนเช้า (งดอาหาร) ${thd(f.date)}</div><div class="big">${fmt(f.value)}<small>mg/dL</small></div>
       ${f.value === Math.min(...series("FBS").map(x => x.value)) ? `<div class="txt">${chip("good","ต่ำสุดในข้อมูลที่มี")}</div>` : ""}</div>` : ""}
-    <div class="card"><h2>ช่วยให้น้ำตาลดีขึ้น</h2><ol class="steps">
+    <div class="card"><h2>ช่วยให้น้ำตาลดีขึ้น</h2><div class="muted">อ้างอิง: Reynolds 2016 · ADA Diabetes Plate</div><ol class="steps">
       <li><span>1</span><span>เดินเล่น 10 นาทีหลังกินข้าวทุกมื้อ</span></li>
       <li><span>2</span><span>ครึ่งจานเป็นผัก ข้าวแค่ ¼ จาน</span></li>
       <li><span>3</span><span>ดื่มน้ำเปล่าแทนน้ำหวาน</span></li></ol></div>
@@ -197,10 +185,12 @@ P.blood = () => {
       <div class="txt">${(() => { const f = flag("Hb", h.value); return f[0] === "ขอบเกณฑ์" ? `อยู่ที่ขอบเกณฑ์ล่างพอดี (${fmt(t.low,"Hb")})` : f[0] === "ต่ำ" ? `ต่ำกว่าเกณฑ์ (${fmt(t.low,"Hb")})` : "อยู่ในเกณฑ์"; })()}</div></div>` : ""}
     <div class="card"><h2>${Math.min(5, series("Hb").length)} ครั้งล่าสุด</h2>${bars(series("Hb").slice(-5), { k:"Hb", ref:t.low, refLabel:"เกณฑ์ "+fmt(t.low,"Hb") })}</div>
     <div class="note"><b>จะคุยกับหมอเรื่องนี้</b><br>ค่าเลือดค่อย ๆ ลดลงมาหลายปี หมออาจตรวจเพิ่มเพื่อหาสาเหตุ เช่น ธาตุเหล็ก หรือวิตามินบี 12</div>
-    <div class="card"><h2>ถ้ามีอาการแบบนี้ บอกคนในบ้านหรือไปพบหมอ</h2><ul class="dots">
-      <li>เหนื่อยง่ายกว่าเดิม</li><li>หายใจไม่อิ่ม</li><li>เวียนหัว หน้ามืด</li><li>ใจสั่น เจ็บหน้าอก</li></ul></div>
-    <div class="card"><h2>กินช่วยเลือด</h2><ul class="dots">
-      <li>กินเนื้อสัตว์ ปลา ไก่ ทุกวัน</li><li>กินผลไม้ที่มีวิตามินซีพร้อมข้าว</li><li>เว้นชา กาแฟ 1 ชั่วโมงหลังกินข้าว</li></ul></div></div>`;
+    <div class="card"><h2>อาการที่ควรบอกหมอ</h2><div class="muted">อาการของภาวะโลหิตจาง ถ้าเหนื่อยหรือหายใจไม่อิ่มโดยไม่รู้สาเหตุ ควรนัดพบหมอ</div><ul class="dots">
+      <li>เหนื่อย อ่อนเพลีย</li><li>หายใจไม่อิ่ม</li><li>เวียนหัว หน้ามืด</li><li>ใจเต้นผิดจังหวะ</li><li>เจ็บหน้าอก</li></ul></div>
+    <div class="card"><h2>อาหารกับการดูดซึมธาตุเหล็ก</h2><ul class="dots">
+      <li>เนื้อสัตว์ ปลา ไก่ มีเหล็กชนิดที่ร่างกายดูดซึมได้ดี</li><li>วิตามินซีในมื้ออาหาร ช่วยดูดซึมเหล็ก</li><li>ชา กาแฟ พร้อมมื้ออาหาร ลดการดูดซึมเหล็ก ถ้าเว้น 1 ชั่วโมงหลังอาหารจะลดผลนี้ได้</li></ul>
+      <div class="muted">ยังไม่ทราบว่าค่าเลือดลดลงเพราะอะไร ควรให้หมอตรวจหาสาเหตุก่อนกินยาหรืออาหารเสริม</div></div>
+    <div class="foot">อ้างอิง: Mayo Clinic (Anemia) · Ahmad Fuzi et al., AJCN 2017 (ชากับการดูดซึมเหล็ก)</div></div>`;
 };
 
 P.bp = () => {
@@ -221,14 +211,32 @@ P.bp = () => {
       <div class="muted">อ้างอิง: American Heart Association · American Medical Association</div></div></div>`;
 };
 
+P.lipid = () => {
+  const L = latest("LDL"), T = latest("TG"), H = latest("HDL"), t = S.d.tests;
+  const row = (k, v, label) => { if (!v) return ""; const f = flag(k, v.value), tt = t[k];
+    const rng = tt.high != null ? `ปกติไม่เกิน ${tt.high}` : `ปกติตั้งแต่ ${tt.low}`;
+    return `<tr><td><b>${label}</b><div class="muted">${rng} mg/dL</div></td><td class="num" style="font-size:22px">${fmt(v.value,k)}</td><td>${chip(f[1], f[0])}</td></tr>`; };
+  return `<div class="page">${backBtn()}<h1>ไขมันในเลือด</h1>
+    ${L ? `<div class="card"><div class="muted">ผลล่าสุด ${thd(L.date)}</div><table><tbody>
+      ${row("LDL", L, "LDL (ไขมันเลว)")}${row("TG", T, "ไตรกลีเซอไรด์")}${row("HDL", H, "HDL (ไขมันดี)")}</tbody></table></div>` : ""}
+    <div class="card"><h2>LDL ${Math.min(5, series("LDL").length)} ครั้งล่าสุด</h2>${bars(series("LDL").slice(-5), { k:"LDL", ref:t.LDL.high, refLabel:"เกณฑ์แล็บ "+t.LDL.high })}</div>
+    <div class="card"><h2>ไตรกลีเซอไรด์ ${Math.min(5, series("TG").length)} ครั้งล่าสุด</h2>${bars(series("TG").slice(-5), { k:"TG", ref:t.TG.high, refLabel:"เกณฑ์แล็บ "+t.TG.high })}</div>
+    <div class="card"><h2>${chip("good","ควรเลือก")}</h2><ul class="dots">
+      <li>ใช้น้ำมันพืชแทนไขมันแข็ง เช่น เนย เนยขาว</li><li>ข้าวโอ๊ต ถั่วเมล็ดแห้ง</li><li>ปลา ไก่ เต้าหู้</li></ul></div>
+    <div class="card"><h2>${chip("watch","ควรจำกัด")}</h2><ul class="dots">
+      <li>อาหารทอด</li><li>เนื้อแดงและเนื้อแปรรูป เช่น ไส้กรอก</li><li>เครื่องดื่มรสหวาน ขนมอบ แป้งขัดขาว</li></ul></div>
+    <div class="note">ยาลดไขมันเป็นเรื่องที่หมอตัดสินใจ ถามหมอว่าเป้า LDL ที่เหมาะกับเราคือเท่าไร</div>
+    <div class="foot">อ้างอิง: National Lipid Association · ADA Diabetes Plate · ADA Lipid Management</div></div>`;
+};
+
 P.food = () => `<div class="page">${backBtn()}<h1>กินอะไรดี</h1>
   <div class="card"><h2>จัดจานแบบนี้ทุกมื้อ</h2>
     <div class="plate"><div class="veg">ครึ่งจาน<br>ผัก</div><div class="pro">¼ จาน<br>ปลา ไก่<br>เต้าหู้ ถั่ว</div><div class="carb">¼ จาน<br>ข้าว</div></div>
     <div class="txt" style="text-align:center">ดื่มน้ำเปล่าแทนน้ำหวาน</div></div>
-  <div class="card"><h2>${chip("good","กินได้ดี")}</h2><ul class="dots"><li>ผักทุกมื้อ</li><li>ปลา ไก่ เต้าหู้ ถั่ว</li><li>ข้าวโอ๊ต ถั่วเมล็ดแห้ง</li><li>นมพร่องมันเนย</li></ul></div>
-  <div class="card"><h2>${chip("watch","ลดลงหน่อย")}</h2><ul class="dots"><li>ของทอด หมูติดมัน</li><li>น้ำหวาน น้ำอัดลม ขนมหวาน</li><li>เนื้อแปรรูป เช่น ไส้กรอก</li></ul></div>
+  <div class="card"><h2>${chip("good","กินได้ดี")}</h2><ul class="dots"><li>ผักทุกมื้อ</li><li>ปลา ไก่ เต้าหู้ ถั่ว</li><li>ข้าวโอ๊ต ถั่วเมล็ดแห้ง</li><li>ใช้น้ำมันพืชแทนไขมันแข็ง</li><li>นมไขมันต่ำ</li></ul></div>
+  <div class="card"><h2>${chip("watch","ลดลงหน่อย")}</h2><ul class="dots"><li>ของทอด</li><li>เนื้อแดงและเนื้อแปรรูป เช่น ไส้กรอก</li><li>น้ำหวาน น้ำอัดลม ขนมหวาน</li></ul></div>
   <div class="card" style="border-color:#f0c4b0"><h2>${chip("warn","ห้ามกิน เพื่อดูแลตับ")}</h2><ul class="dots"><li>ก้อยปลา ลาบปลาดิบ ปลาส้ม ปลาร้าดิบ</li><li>ถั่วลิสง ข้าวโพด ที่ขึ้นรา</li></ul></div>
-  <div class="foot">อ้างอิง: ADA Diabetes Plate · National Lipid Association · ACR/NEJM (เกาต์) · งานวิจัยพยาธิใบไม้ตับและอะฟลาทอกซิน</div></div>`;
+  <div class="foot">อ้างอิง: ADA Diabetes Plate · National Lipid Association · ACR 2020 / Choi NEJM 2004 (นมไขมันต่ำ) · งานวิจัยพยาธิใบไม้ตับ (Opisthorchis) และอะฟลาทอกซิน (Liu & Wu 2010)</div></div>`;
 
 const WK_KEY = "walk_days";
 function walkSet(){ try { return new Set(JSON.parse(localStorage.getItem(WK_KEY) || "[]")); } catch(e){ return new Set(); } }
@@ -239,19 +247,20 @@ P.exercise = () => {
   const k2 = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const n = week.filter(d => done.has(k2(d))).length;
   return `<div class="page">${backBtn()}<h1>ขยับร่างกาย</h1><div class="sub">สำหรับผู้สูงอายุ</div>
-    <div class="card"><h2>เดินเร็ว วันละ 30 นาที</h2><div class="muted">ให้ได้ 5 วันต่อสัปดาห์ แบ่งเดินเป็นรอบสั้นได้ · แตะวันที่เดินแล้ว</div>
+    <div class="card"><h2>เดินเร็ว รวม 150 นาทีต่อสัปดาห์</h2><div class="muted">เช่น วันละ 30 นาที 5 วัน · แตะวันที่เดินแล้ว</div>
       <div class="week">${week.map(d => `<button data-walk="${k2(d)}" class="${done.has(k2(d)) ? "on" : ""}" ${d > t ? "disabled style='opacity:.4'" : ""}>${TH_D[d.getDay()]}<br>${d.getDate()}</button>`).join("")}</div>
       <div class="txt">สัปดาห์นี้: <b>${n}</b> วัน ${n >= 5 ? chip("good","ครบเป้าแล้ว") : ""}</div></div>
     <div class="card"><ol class="steps">
       <li><span>1</span><span><b>เดิน 10 นาที หลังกินข้าว</b> ทุกมื้อหลัก ช่วยลดน้ำตาลหลังอาหาร</span></li>
-      <li><span>2</span><span><b>ลุก-นั่งเก้าอี้ ยกขวดน้ำ</b> สัปดาห์ละ 2 วันขึ้นไป</span></li>
-      <li><span>3</span><span><b>ฝึกทรงตัว</b> ยืนจับพนักเก้าอี้ สัปดาห์ละ 3 วันขึ้นไป กันหกล้ม</span></li></ol></div>
+      <li><span>2</span><span><b>ฝึกกล้ามเนื้อ</b> สัปดาห์ละ 2 วันขึ้นไป เช่น ลุกจากเก้าอี้โดยไม่ใช้มือดัน แล้วนั่งลงช้า ๆ</span></li>
+      <li><span>3</span><span><b>ฝึกทรงตัว</b> สัปดาห์ละ 3 วันขึ้นไป เช่น ยืนขาเดียว หรือเดินต่อส้นเท้า จับพนักเก้าอี้ที่มั่นคงไว้เสมอ</span></li></ol>
+      <div class="note" style="font-size:17px"><b>ทำไมต้องฝึกทรงตัว:</b> องค์การอนามัยโลก (WHO) แนะนำให้ผู้สูงอายุฝึกทรงตัวร่วมกับฝึกกล้ามเนื้อ สัปดาห์ละ 3 วันขึ้นไป เพื่อให้ร่างกายทำกิจวัตรได้คล่องและ<b>ป้องกันการหกล้ม</b></div></div>
     <div class="card" style="border-color:#f0c4b0"><h2>หยุดทันที ถ้ามีอาการ</h2><ul class="dots">
       <li>เจ็บหรือแน่นหน้าอก คอ ไหล่ แขน</li><li>เวียนหัว คลื่นไส้</li><li>เหงื่อเย็นแตก</li><li>ปวดข้อหรือเท้ามาก</li></ul>
-      <div class="txt">แล้วบอกคนในบ้าน หรือไปพบหมอ</div></div>
+      <div class="txt">แล้วปรึกษาหมอ</div></div>
     <div class="note"><b>พกลูกอมติดตัว</b><br>ถ้าใจสั่น มือสั่น เหงื่อออก หิวมาก ขณะออกกำลัง อาจเป็นน้ำตาลต่ำ ให้กินลูกอมหรือน้ำผลไม้
       ${S.d.meds.some(m => /glipizide/i.test(m.name) && !/เลิก/.test(m.status)) ? `<div class="muted">(ยา Glipizide ที่กินอยู่ ทำให้น้ำตาลต่ำได้)</div>` : ""}</div>
-    <div class="foot">อ้างอิง: WHO · Reynolds 2016 · NIA Go4Life · Mayo Clinic</div></div>`;
+    <div class="foot">อ้างอิง: WHO 2020 Physical activity guidelines · Reynolds 2016 · NIA Go4Life (ท่าทรงตัว อาการที่ต้องหยุด) · MedlinePlus (ลุกนั่งเก้าอี้) · Mayo Clinic (น้ำตาลต่ำ)</div></div>`;
 };
 P.exercise.after = () => document.querySelectorAll("[data-walk]").forEach(b => b.onclick = () => {
   const s = walkSet(), k = b.dataset.walk; s.has(k) ? s.delete(k) : s.add(k);
