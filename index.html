@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ดูแลสุขภาพ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--bg:#F6F3EC;--ink:#1C1B19;--ink2:#55524B;--line:#E4DFD3;--blue:#0F5E8C;
+  --good:#1E6B3A;--goodbg:#DDF0E2;--watch:#7A4F00;--watchbg:#FFF1CC;--warn:#9A3412;--warnbg:#FDE3D6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,"Noto Sans Thai",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+.page{max-width:520px;margin:0 auto;padding:20px 18px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.back{align-self:flex-start;min-height:48px;display:flex;align-items:center;gap:6px;font-size:19px;font-weight:600;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}
+h1{font-size:30px;font-weight:800;line-height:1.2;margin:0}
+.sub{font-size:18px;color:var(--ink2)}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:21px;font-weight:700;margin:0}
+.big{font-size:52px;font-weight:800;line-height:1}
+.big small{font-size:20px;font-weight:600;color:var(--ink2);margin-left:6px}
+.muted{font-size:16px;color:var(--ink2);line-height:1.5}
+.txt{font-size:18px;line-height:1.55}
+.chip{flex:none;font-size:16px;font-weight:700;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.good{color:var(--good);background:var(--goodbg)}.watch{color:var(--watch);background:var(--watchbg)}.warn{color:var(--warn);background:var(--warnbg)}
+.row{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 16px;background:#fff;border:2px solid var(--line);border-radius:18px;font-size:20px}
+.row b{font-size:21px}.row .grow{flex:1;min-width:0}.row .grow div{font-size:16px;color:var(--ink2);line-height:1.35}
+.arrow{flex:none;color:#9b968a}
+.btn{min-height:58px;border-radius:16px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;border:0;cursor:pointer;padding:0 16px;text-align:center}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.hero{border-radius:24px;padding:20px;background:var(--good);color:#fff;display:flex;gap:14px;align-items:center}
+.hero.watch{background:#8a5a00}.hero.warn{background:#9A3412}
+.hero .t1{font-size:17px;opacity:.9}.hero .t2{font-size:26px;font-weight:800;line-height:1.25}
+.chart{position:relative}
+.bars{display:flex;gap:10px;height:150px;margin-top:26px;position:relative}
+.bars .b{flex:1;position:relative;display:flex;justify-content:center}
+.bars .bar{position:absolute;bottom:0;width:100%;max-width:54px;border-radius:10px 10px 4px 4px;background:#BFD7E6}
+.bars .b:last-child .bar{background:var(--blue)}
+.bars .v{position:absolute;font-size:17px;font-weight:800;transform:translateY(-100%);padding-bottom:2px}
+.dates{display:flex;gap:10px;margin-top:6px}.dates div{flex:1;text-align:center;font-size:14px;color:var(--ink2)}
+.ref{position:absolute;left:0;right:0;border-top:2px dashed var(--warn);z-index:1;pointer-events:none}
+.reflab{font-size:14px;color:var(--warn);font-weight:700}
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+ol.steps li{display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.45}
+ol.steps li>span:first-child{flex:none;width:32px;height:32px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+ul.dots{margin:0;padding-left:22px;font-size:19px;line-height:1.6}
+.plate{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:1/1;max-width:260px;align-self:center;width:100%;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.plate div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;font-weight:700;padding:8px}
+.plate .veg{grid-row:1/3;background:#CFE8C9}.plate .pro{background:#F5D9B8}.plate .carb{background:#F3E7A6}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:15px;color:var(--ink2);font-weight:600}
+td.num{font-weight:800;white-space:nowrap}
+.week{display:flex;gap:6px}
+.week button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.week button.on{background:var(--good);border-color:var(--good);color:#fff}
+.center{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px}
+.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.foot{font-size:14px;color:var(--ink2);text-align:center;line-height:1.5}
+.note{background:#fff8e6;border:2px solid #f1dfae;border-radius:18px;padding:14px 16px;font-size:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><div class="spin"></div><div class="sub">กำลังโหลดข้อมูล…</div></div></div>
+
+<script>
+/* ===== ตั้งค่า (แก้ 2 บรรทัดนี้) ===== */
+const LIFF_ID = "YOUR_LIFF_ID";            // เช่น 2001234567-AbCdEfGh
+const GAS_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL"; // ลงท้ายด้วย /exec
+/* ==================================== */
+
+const $app = document.getElementById("app");
+const TH_M = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const TH_ML = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const TH_D = ["อา","จ","อ","พ","พฤ","ศ","ส"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd = s => { const [y,m,d] = String(s).slice(0,10).split("-").map(Number); return new Date(y, m-1, d); };
+const thd = s => { const d = pd(s); return `${d.getDate()} ${TH_M[d.getMonth()]} ${String(d.getFullYear()+543).slice(2)}`; };
+const thdl = s => { const d = pd(s); return `${d.getDate()} ${TH_ML[d.getMonth()]} ${d.getFullYear()+543}`; };
+const thmy = s => { const d = pd(s); return `${TH_M[d.getMonth()]} ${String(d.getFullYear()+543).slice(2)}`; };
+const dec = v => { const t = String(v).split(".")[1]; return t ? t.length : 0; };
+const fmt = (v, k) => { if (v == null) return "–"; if (k && S.d) { const n = Math.min(2, Math.max(0, ...S.d.labs.filter(x => x.key === k).map(x => dec(x.value)))); return (+v).toFixed(n); } return String(v); };
+const ICON = {
+  back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  go:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  sound:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  star:'<svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>'
+};
+
+let S = { me:null, d:null, admin:null };
+
+/* ---------- data helpers ---------- */
+function series(k){ return S.d.labs.filter(x => x.key === k).sort((a,b) => a.date < b.date ? -1 : 1); }
+function latest(k){ const s = series(k); return s[s.length-1]; }
+function prev(k){ const s = series(k); return s[s.length-2]; }
+function lastLabDate(){ return S.d.labs.map(x => x.date).sort().pop(); }
+function age(at){ const b = pd(S.d.config.birth_date); return ((at ? pd(at) : new Date()) - b) / 31556952000; }
+/* ค่าที่ใช้ "เป้าการรักษา" แทนเกณฑ์แล็บ (ตามที่ใช้ในแดชบอร์ด) */
+const TARGET = {
+  HbA1c: { ok: v => v < 7, label: "เป้า <7.0–7.5% (ADA ผู้สูงอายุ)", yes: "ถึงเป้า", no: "สูงกว่าเป้า" },
+  FBS:   { ok: v => v >= 80 && v <= 130, label: "เป้า 80–130 (ADA ผู้สูงอายุ)", yes: "ถึงเป้า", no: "นอกเป้า" },
+  eGFR:  { ok: v => v >= 60, label: "≥60 ยังไม่ถึงเกณฑ์ไตเรื้อรัง (KDIGO)", yes: "ปกติ", no: "ต่ำ" }
+};
+function flag(k, v){ const t = S.d.tests[k]; if (!t || v == null) return null;
+  if (t.low != null && v < t.low) return ["ต่ำ","warn"]; if (t.high != null && v > t.high) return ["สูง","warn"];
+  if ((t.low != null && v === t.low) || (t.high != null && v === t.high)) return ["ขอบเกณฑ์","watch"]; return ["ปกติ","good"]; }
+function bpRecent(){ const days = [...new Set(S.d.bp.map(b => b.date))].sort().slice(-(S.d.config.bp_days || 14));
+  const rs = S.d.bp.filter(b => days.includes(b.date) && b.sys);
+  const avg = k => Math.round(rs.reduce((s,b) => s + b[k], 0) / rs.length);
+  return rs.length ? { sys:avg("sys"), dia:avg("dia"), pulse:avg("pulse"), days, n:rs.length } : null; }
+function bpDaily(){ const m = {}; S.d.bp.forEach(b => { (m[b.date] = m[b.date] || []).push(b); });
+  return Object.keys(m).sort().map(d => ({ date:d, time:m[d][0].time, sys:Math.round(m[d].reduce((s,b)=>s+b.sys,0)/m[d].length), dia:Math.round(m[d].reduce((s,b)=>s+b.dia,0)/m[d].length), n:m[d].length })); }
+function summ(k){ return S.d.summary.find(s => s.key === k); }
+function nextAppt(){ const t = new Date(); t.setHours(0,0,0,0);
+  return S.d.appointments.filter(a => a.date && pd(a.date) >= t).sort((a,b) => a.date < b.date ? -1 : 1)[0]; }
+function fib4(){ const a = latest("AST"), l = latest("ALT"), p = latest("Plt"); if (!a || !l || !p) return null;
+  return +(age(a.date) * a.value / (p.value * Math.sqrt(l.value))).toFixed(2); }
+
+/* ---------- UI helpers ---------- */
+const backBtn = (to = "home", label = "กลับหน้าแรก") => `<button class="back" data-go="${to}">${ICON.back}${label}</button>`;
+const chip = (cls, label) => `<span class="chip ${esc(cls)}">${esc(label)}</span>`;
+function bars(list, opt = {}){
+  if (!list.length) return `<div class="muted">ยังไม่มีข้อมูล</div>`;
+  const vals = list.map(x => x.value), ref = opt.ref;
+  const lo = Math.min(...vals, ref ?? Infinity) * (opt.zeroish ? 0 : 0.85), hi = Math.max(...vals, ref ?? -Infinity);
+  const h = v => 10 + (v - lo) / ((hi - lo) || 1) * 80;
+  return `${ref != null ? `<div class="reflab">- - - เส้นประ = ${esc(opt.refLabel || "")}</div>` : ""}<div class="bars">${ref != null ? `<div class="ref" style="bottom:${h(ref)}%"></div>` : ""}
+    ${list.map(x => `<div class="b"><div class="bar" style="height:${h(x.value)}%"></div><div class="v" style="bottom:${h(x.value)}%">${fmt(x.value, opt.k)}</div></div>`).join("")}</div>
+    <div class="dates">${list.map(x => `<div>${thmy(x.date)}</div>`).join("")}</div>`;
+}
+
+/* ---------- pages ---------- */
+const P = {};
+
+P.home = () => {
+  const head = summ("headline"), ap = nextAppt(), bp = bpRecent();
+  const link = { sugar:"sugar", blood:"blood", lipid:"food", bp:"bp", kidney:"detail", liver:"detail" };
+  const name = { sugar:"น้ำตาล", blood:"เลือด", lipid:"ไขมัน", bp:"ความดัน", kidney:"ไต", liver:"ตับ" };
+  const rows = S.d.summary.filter(s => s.key !== "headline" && name[s.key]);
+  const days = ap ? Math.round((pd(ap.date) - new Date(new Date().toDateString())) / 864e5) : null;
+  return `<div class="page">
+    <div style="display:flex;align-items:flex-start;gap:12px"><div style="flex:1">
+      <div class="sub">ดูแลสุขภาพ</div><h1>สวัสดีครับ</h1>
+      <div class="sub">ผลเลือดล่าสุด ${thdl(lastLabDate())}</div></div>
+      ${"speechSynthesis" in window ? `<button class="btn ghost" id="speak" style="min-height:52px;font-size:17px;gap:6px">${ICON.sound}ฟังเสียง</button>` : ""}
+    </div>
+    ${head ? `<div class="hero ${esc(head.status)}">${ICON.star}<div><div class="t1">${esc(head.label)}</div><div class="t2">${esc(head.text)}</div></div></div>` : ""}
+    <div class="sub" style="font-weight:700;color:var(--ink);font-size:21px">ข้อมูลสุขภาพตอนนี้</div>
+    ${rows.map(s => `<a class="row" href="#" data-go="${link[s.key]}"><div class="grow"><b>${name[s.key]}</b>${s.key==="bp"&&bp?` <span style="font-weight:800">${bp.sys}/${bp.dia}</span>`:""}<div>${esc(s.text)}</div></div>${chip(s.status, s.label)}<span class="arrow">${ICON.go}</span></a>`).join("")}
+    <a class="row" href="#" data-go="exercise"><div class="grow"><b>ขยับร่างกาย</b><div>เดินวันละ 30 นาที</div></div><span class="arrow">${ICON.go}</span></a>
+    <a class="card" href="#" data-go="appt" style="flex-direction:row;align-items:center">
+      <div style="flex:1"><h2>นัดหมอครั้งหน้า</h2><div class="txt">${ap ? `${thdl(ap.date)}${ap.time ? " · "+esc(ap.time)+" น." : ""}<br><b>${days === 0 ? "วันนี้" : "อีก "+days+" วัน"}</b>` : `<span class="muted">ยังไม่ได้ใส่วันนัด</span>`}</div></div><span class="arrow">${ICON.go}</span></a>
+    <button class="btn ghost" data-go="detail">ดูผลแบบละเอียด</button>
+    ${S.me.role === "admin" ? `<button class="btn ghost" data-go="admin" style="border-style:dashed">สำหรับผู้ดูแล</button>` : ""}
+    <div class="foot">ข้อมูลนี้ช่วยดูแลตัวเอง ไม่ใช่การวินิจฉัย · ปรับยาตามที่หมอสั่งเท่านั้น</div>
+  </div>`;
+};
+P.home.after = () => {
+  const b = document.getElementById("speak"); if (!b) return;
+  b.onclick = () => {
+    const head = summ("headline");
+    const name = { sugar:"น้ำตาล", blood:"เลือด", lipid:"ไขมัน", bp:"ความดัน", kidney:"ไต", liver:"ตับ" };
+    const t = [ "สวัสดีครับ", head ? head.label + " " + head.text : "",
+      ...S.d.summary.filter(s => name[s.key]).map(s => name[s.key] + " " + s.text) ].join(" ... ");
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "th-TH"; u.rate = 0.9; speechSynthesis.speak(u);
+  };
+};
+
+P.sugar = () => {
+  const a = latest("HbA1c"), p = prev("HbA1c"), f = latest("FBS");
+  const better = a && p && a.value < p.value;
+  return `<div class="page">${backBtn()}<h1>ค่าน้ำตาล</h1>
+    ${a ? `<div class="card"><div class="muted">น้ำตาลสะสม 3 เดือน (${thd(a.date)})</div>
+      <div class="big">${fmt(a.value,"HbA1c")}<small>%</small></div>
+      ${p ? `<div class="txt">${better ? "ลดลง" : a.value > p.value ? "สูงขึ้น" : "เท่าเดิม"}จากครั้งก่อน (${fmt(p.value,"HbA1c")}) ${better ? chip("good","ดีขึ้น") : ""}</div>` : ""}
+      <div class="muted">ถามหมอว่าเป้าน้ำตาลสะสมที่เหมาะกับเราคือเท่าไร</div></div>` : ""}
+    <div class="card"><h2>${Math.min(5, series("HbA1c").length)} ครั้งล่าสุด</h2>${bars(series("HbA1c").slice(-5), { k:"HbA1c", ref:7, refLabel:"7% (เป้าทั่วไปของ ADA)" })}</div>
+    ${f ? `<div class="card"><div class="muted">น้ำตาลตอนเช้า (งดอาหาร) ${thd(f.date)}</div><div class="big">${fmt(f.value)}<small>mg/dL</small></div>
+      ${f.value === Math.min(...series("FBS").map(x => x.value)) ? `<div class="txt">${chip("good","ต่ำสุดในข้อมูลที่มี")}</div>` : ""}</div>` : ""}
+    <div class="card"><h2>ช่วยให้น้ำตาลดีขึ้น</h2><ol class="steps">
+      <li><span>1</span><span>เดินเล่น 10 นาทีหลังกินข้าวทุกมื้อ</span></li>
+      <li><span>2</span><span>ครึ่งจานเป็นผัก ข้าวแค่ ¼ จาน</span></li>
+      <li><span>3</span><span>ดื่มน้ำเปล่าแทนน้ำหวาน</span></li></ol></div>
+    <button class="btn" data-go="food">ดูวิธีจัดจานอาหาร</button></div>`;
+};
+
+P.blood = () => {
+  const h = latest("Hb"), t = S.d.tests.Hb || {};
+  return `<div class="page">${backBtn()}<h1>ค่าเลือด</h1>
+    ${h ? `<div class="card"><div class="muted">ฮีโมโกลบิน (ความเข้มข้นของเลือด) ${thd(h.date)}</div>
+      <div class="big">${fmt(h.value,"Hb")}<small>g/dL</small></div>
+      <div class="txt">${(() => { const f = flag("Hb", h.value); return f[0] === "ขอบเกณฑ์" ? `อยู่ที่ขอบเกณฑ์ล่างพอดี (${fmt(t.low,"Hb")})` : f[0] === "ต่ำ" ? `ต่ำกว่าเกณฑ์ (${fmt(t.low,"Hb")})` : "อยู่ในเกณฑ์"; })()}</div></div>` : ""}
+    <div class="card"><h2>${Math.min(5, series("Hb").length)} ครั้งล่าสุด</h2>${bars(series("Hb").slice(-5), { k:"Hb", ref:t.low, refLabel:"เกณฑ์ "+fmt(t.low,"Hb") })}</div>
+    <div class="note"><b>จะคุยกับหมอเรื่องนี้</b><br>ค่าเลือดค่อย ๆ ลดลงมาหลายปี หมออาจตรวจเพิ่มเพื่อหาสาเหตุ เช่น ธาตุเหล็ก หรือวิตามินบี 12</div>
+    <div class="card"><h2>ถ้ามีอาการแบบนี้ บอกคนในบ้านหรือไปพบหมอ</h2><ul class="dots">
+      <li>เหนื่อยง่ายกว่าเดิม</li><li>หายใจไม่อิ่ม</li><li>เวียนหัว หน้ามืด</li><li>ใจสั่น เจ็บหน้าอก</li></ul></div>
+    <div class="card"><h2>กินช่วยเลือด</h2><ul class="dots">
+      <li>กินเนื้อสัตว์ ปลา ไก่ ทุกวัน</li><li>กินผลไม้ที่มีวิตามินซีพร้อมข้าว</li><li>เว้นชา กาแฟ 1 ชั่วโมงหลังกินข้าว</li></ul></div></div>`;
+};
+
+P.bp = () => {
+  const r = bpRecent(), days = bpDaily().slice(-7);
+  const lo = 60, hi = 160, H = v => Math.max(4, (v - lo) / (hi - lo) * 100);
+  return `<div class="page">${backBtn()}<h1>ความดัน</h1>
+    ${r ? `<div class="card"><div class="muted">ค่าเฉลี่ยที่วัดที่บ้าน ${r.days.length} วันล่าสุด (${thd(r.days[0])} – ${thd(r.days[r.days.length-1])})</div>
+      <div class="big">${r.sys}/${r.dia}<small>mmHg</small></div>
+      <div class="txt">ชีพจรเฉลี่ย ${r.pulse} ครั้ง/นาที</div>
+      <div class="txt">เป้าหมาย: ต่ำกว่า 130/80 ${r.sys < 130 && r.dia < 80 ? chip("good","ถึงเป้า") : chip("watch","ตัวบนสูงกว่าเป้าเล็กน้อย")}</div></div>` : `<div class="card"><div class="muted">ยังไม่มีข้อมูลความดัน</div></div>`}
+    ${days.length ? `<div class="card"><h2>7 วันล่าสุด (ค่าเฉลี่ยของวัน)</h2>
+      <table><thead><tr><th>วันที่</th><th style="white-space:nowrap">บน/ล่าง</th><th></th></tr></thead><tbody>
+      ${days.map(d => `<tr><td style="white-space:nowrap">${TH_D[pd(d.date).getDay()]} ${pd(d.date).getDate()} ${TH_M[pd(d.date).getMonth()]}</td><td class="num" style="font-size:20px">${d.sys}/${d.dia}</td>
+        <td style="width:40%"><div style="height:14px;border-radius:7px;background:${d.sys >= 130 ? "#F2C94C" : "#7FC48C"};width:${H(d.sys)}%"></div></td></tr>`).join("")}
+      </tbody></table></div>` : ""}
+    <div class="card"><h2>วัดความดันให้แม่น</h2><ul class="dots">
+      <li>งดกาแฟ ชา และการออกกำลังกาย 30 นาทีก่อนวัด</li><li>นั่งพักเงียบ ๆ 5 นาที หลังพิงพนัก เท้าวางราบ ไม่ไขว่ห้าง</li><li>วางแขนบนโต๊ะ ผ้าพันแขนอยู่ระดับหัวใจ พันบนผิวไม่ทับเสื้อ</li><li>วัดเวลาเดิมทุกวัน ตอนเช้าก่อนกินยา</li><li>จดทุกค่า แล้วนำสมุดไปให้หมอดู</li></ul>
+      <div class="muted">อ้างอิง: American Heart Association · American Medical Association</div></div></div>`;
+};
+
+P.food = () => `<div class="page">${backBtn()}<h1>กินอะไรดี</h1>
+  <div class="card"><h2>จัดจานแบบนี้ทุกมื้อ</h2>
+    <div class="plate"><div class="veg">ครึ่งจาน<br>ผัก</div><div class="pro">¼ จาน<br>ปลา ไก่<br>เต้าหู้ ถั่ว</div><div class="carb">¼ จาน<br>ข้าว</div></div>
+    <div class="txt" style="text-align:center">ดื่มน้ำเปล่าแทนน้ำหวาน</div></div>
+  <div class="card"><h2>${chip("good","กินได้ดี")}</h2><ul class="dots"><li>ผักทุกมื้อ</li><li>ปลา ไก่ เต้าหู้ ถั่ว</li><li>ข้าวโอ๊ต ถั่วเมล็ดแห้ง</li><li>นมพร่องมันเนย</li></ul></div>
+  <div class="card"><h2>${chip("watch","ลดลงหน่อย")}</h2><ul class="dots"><li>ของทอด หมูติดมัน</li><li>น้ำหวาน น้ำอัดลม ขนมหวาน</li><li>เนื้อแปรรูป เช่น ไส้กรอก</li></ul></div>
+  <div class="card" style="border-color:#f0c4b0"><h2>${chip("warn","ห้ามกิน เพื่อดูแลตับ")}</h2><ul class="dots"><li>ก้อยปลา ลาบปลาดิบ ปลาส้ม ปลาร้าดิบ</li><li>ถั่วลิสง ข้าวโพด ที่ขึ้นรา</li></ul></div>
+  <div class="foot">อ้างอิง: ADA Diabetes Plate · National Lipid Association · ACR/NEJM (เกาต์) · งานวิจัยพยาธิใบไม้ตับและอะฟลาทอกซิน</div></div>`;
+
+const WK_KEY = "walk_days";
+function walkSet(){ try { return new Set(JSON.parse(localStorage.getItem(WK_KEY) || "[]")); } catch(e){ return new Set(); } }
+P.exercise = () => {
+  const done = walkSet(), t = new Date(); t.setHours(0,0,0,0);
+  const mon = new Date(t); mon.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  const week = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+  const k2 = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const n = week.filter(d => done.has(k2(d))).length;
+  return `<div class="page">${backBtn()}<h1>ขยับร่างกาย</h1><div class="sub">สำหรับผู้สูงอายุ</div>
+    <div class="card"><h2>เดินเร็ว วันละ 30 นาที</h2><div class="muted">ให้ได้ 5 วันต่อสัปดาห์ แบ่งเดินเป็นรอบสั้นได้ · แตะวันที่เดินแล้ว</div>
+      <div class="week">${week.map(d => `<button data-walk="${k2(d)}" class="${done.has(k2(d)) ? "on" : ""}" ${d > t ? "disabled style='opacity:.4'" : ""}>${TH_D[d.getDay()]}<br>${d.getDate()}</button>`).join("")}</div>
+      <div class="txt">สัปดาห์นี้: <b>${n}</b> วัน ${n >= 5 ? chip("good","ครบเป้าแล้ว") : ""}</div></div>
+    <div class="card"><ol class="steps">
+      <li><span>1</span><span><b>เดิน 10 นาที หลังกินข้าว</b> ทุกมื้อหลัก ช่วยลดน้ำตาลหลังอาหาร</span></li>
+      <li><span>2</span><span><b>ลุก-นั่งเก้าอี้ ยกขวดน้ำ</b> สัปดาห์ละ 2 วันขึ้นไป</span></li>
+      <li><span>3</span><span><b>ฝึกทรงตัว</b> ยืนจับพนักเก้าอี้ สัปดาห์ละ 3 วันขึ้นไป กันหกล้ม</span></li></ol></div>
+    <div class="card" style="border-color:#f0c4b0"><h2>หยุดทันที ถ้ามีอาการ</h2><ul class="dots">
+      <li>เจ็บหรือแน่นหน้าอก คอ ไหล่ แขน</li><li>เวียนหัว คลื่นไส้</li><li>เหงื่อเย็นแตก</li><li>ปวดข้อหรือเท้ามาก</li></ul>
+      <div class="txt">แล้วบอกคนในบ้าน หรือไปพบหมอ</div></div>
+    <div class="note"><b>พกลูกอมติดตัว</b><br>ถ้าใจสั่น มือสั่น เหงื่อออก หิวมาก ขณะออกกำลัง อาจเป็นน้ำตาลต่ำ ให้กินลูกอมหรือน้ำผลไม้
+      ${S.d.meds.some(m => /glipizide/i.test(m.name) && !/เลิก/.test(m.status)) ? `<div class="muted">(ยา Glipizide ที่กินอยู่ ทำให้น้ำตาลต่ำได้)</div>` : ""}</div>
+    <div class="foot">อ้างอิง: WHO · Reynolds 2016 · NIA Go4Life · Mayo Clinic</div></div>`;
+};
+P.exercise.after = () => document.querySelectorAll("[data-walk]").forEach(b => b.onclick = () => {
+  const s = walkSet(), k = b.dataset.walk; s.has(k) ? s.delete(k) : s.add(k);
+  try { localStorage.setItem(WK_KEY, JSON.stringify([...s].slice(-60))); } catch(e){}
+  render("exercise", false);
+});
+
+P.appt = () => {
+  const ap = nextAppt(), t = new Date(new Date().toDateString());
+  const days = ap ? Math.round((pd(ap.date) - t) / 864e5) : null;
+  const prep = ap && ap.prep ? String(ap.prep).split(/\n+/).filter(Boolean) : [];
+  return `<div class="page">${backBtn()}<h1>นัดหมอครั้งหน้า</h1>
+    <div class="card">${ap ? `<div class="big" style="font-size:40px">${days === 0 ? "วันนี้" : "อีก "+days+" วัน"}</div>
+      <div class="txt" style="font-size:22px;font-weight:700">${thdl(ap.date)}</div>
+      ${ap.time ? `<div class="txt">เวลา ${esc(ap.time)} น.</div>` : ""}
+      <div class="txt">${esc(ap.place || S.d.config.hospital)}${ap.clinic ? " · "+esc(ap.clinic) : ""}</div>`
+      : `<div class="txt">ยังไม่ได้ใส่วันนัด</div>`}</div>
+    ${prep.length ? `<div class="card"><h2>เตรียมตัวก่อนไป</h2><ul class="dots">${prep.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}
+    ${S.d.questions.length ? `<div class="card"><h2>เรื่องที่จะถามหมอ</h2><ol class="steps">${S.d.questions.map((q,i) => `<li><span>${i+1}</span><span>${esc(q)}</span></li>`).join("")}</ol></div>` : ""}
+    <div class="card"><h2>ยาที่ใช้อยู่ (นำไปให้หมอดู)</h2>${medTable()}</div></div>`;
+};
+
+function medTable(){
+  return `<table><tbody>${S.d.meds.map(m => `<tr><td><b>${esc(m.name)}</b><div class="muted">${esc(m.group)}</div></td><td style="font-size:16px">${esc(m.dose)}<div class="muted">${esc(m.status)}</div></td></tr>`).join("")}</tbody></table>`;
+}
+
+P.detail = () => {
+  const keys = ["HbA1c","FBS","LDL","TG","HDL","Hb","Hct","eGFR","Cr","ALT","AST","AFP","Uric"];
+  const nVisit = new Set(S.d.labs.map(x => x.date)).size, years = S.d.labs.map(x => x.date).sort();
+  const bp = bpRecent(), body = S.d.body.slice().sort((a,b) => a.date < b.date ? -1 : 1).pop(), f4 = fib4();
+  const rows = keys.map(k => { const L = latest(k), t = S.d.tests[k]; if (!L || !t) return "";
+    const s = series(k), p = s.length > 1 ? s[s.length-2].value : null, T = TARGET[k];
+    const f = T ? (T.ok(L.value) ? [T.yes,"good"] : [T.no,"watch"]) : flag(k, L.value);
+    const rng = T ? T.label : "ปกติ " + (t.low != null && t.high != null ? `${t.low}–${t.high}` : t.high != null ? `≤${t.high}` : `≥${t.low}`);
+    return `<tr><td><b>${esc(t.name.split(" (")[0])}</b><div class="muted">${esc(t.unit)} · ${rng}${p != null ? " · ครั้งก่อน "+fmt(p,k) : ""}</div></td><td class="num">${fmt(L.value,k)}</td><td>${chip(f[1], f[0])}</td></tr>`; }).join("");
+  const bmi = body && body.weight_kg && body.height_cm ? +(body.weight_kg / (body.height_cm/100) ** 2).toFixed(1) : null;
+  return `<div class="page">${backBtn()}<h1>ข้อมูลแบบละเอียด</h1>
+    <div class="sub">ผลเลือด ${nVisit} ครั้ง (${thmy(years[0])} – ${thmy(years[years.length-1])}) · ล่าสุด ${thd(lastLabDate())}</div>
+    <div class="card"><h2>ค่าเลือดล่าสุด</h2><table><tbody>${rows}
+      ${f4 != null ? `<tr><td><b>FIB-4</b><div class="muted">ดัชนีพังผืดตับ · เกณฑ์อายุ ≥65 คือต่ำกว่า 2.0</div></td><td class="num">${f4}</td><td>${chip(f4 < 2 ? "good" : "watch", f4 < 2 ? "ปกติ" : "ติดตาม")}</td></tr>` : ""}
+    </tbody></table><div class="muted">เกณฑ์ปกติตามใบผลแล็บ ยกเว้นน้ำตาลและไตที่ใช้เป้าการรักษาตามแนวทาง ADA และ KDIGO</div></div>
+    <div class="card"><h2>ความดันและร่างกาย</h2><table><tbody>
+      ${bp ? `<tr><td><b>ความดันที่บ้าน</b><div class="muted">เฉลี่ย ${bp.days.length} วันล่าสุด · เป้า &lt;130/80</div></td><td class="num">${bp.sys}/${bp.dia}</td><td>${chip(bp.sys < 130 && bp.dia < 80 ? "good" : "watch", bp.sys < 130 && bp.dia < 80 ? "ถึงเป้า" : "สูงเล็กน้อย")}</td></tr>` : ""}
+      ${bmi ? `<tr><td><b>BMI</b><div class="muted">${body.weight_kg} กก. · ${body.height_cm} ซม.${body.waist_cm ? " · เอว "+body.waist_cm+" ซม." : ""}</div></td><td class="num">${bmi}</td><td>${chip(bmi < 23 && bmi >= 18.5 ? "good" : "watch", bmi < 23 && bmi >= 18.5 ? "ปกติ" : "ติดตาม")}</td></tr>` : ""}
+    </tbody></table></div>
+    <div class="card"><h2>ยาที่ใช้อยู่</h2>${medTable()}</div>
+    ${S.d.history.length ? `<div class="card"><h2>การตรวจที่ควรถามหมอ</h2><table><tbody>${S.d.history.map(h => `<tr><td><b>${esc(h.item)}</b></td><td style="font-size:16px">${esc(h.status)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${S.me.role === "admin" ? `<button class="btn ghost" data-go="admin" style="border-style:dashed">สำหรับผู้ดูแล (แสดงเฉพาะผู้ดูแล)</button>` : ""}
+    <div class="foot">ไม่ใช่การวินิจฉัย · ใช้ประกอบการคุยกับหมอ</div></div>`;
+};
+
+P.admin = () => {
+  const A = S.admin; if (!A) return P.home();
+  return `<div class="page">${backBtn("detail","กลับ")}<h1>สำหรับผู้ดูแล</h1><div class="sub">แสดงเฉพาะ LINE ของผู้ดูแล (role: admin)</div>
+    ${A.cv ? `<div class="card"><h2>โรคหัวใจ / หลอดเลือดสมอง</h2><div class="big">${A.cv.risk}%<small>ใน 10 ปี · Thai CV Risk</small></div>
+      <div class="muted">SBP ${A.cv.sbp} (เฉลี่ยวัดที่บ้าน ${A.bp.n} ครั้ง ${A.bp.days} วัน) · คอเลสเตอรอล ${A.cv.chol} (${thd(A.cv.cholDate)}) · อายุ ${A.cv.age} · ถ้าตัวบนลดลง 10 → ${A.cv.riskMinus10}% · สูตรใช้กับอายุ 35–70 ปี และมักประเมินสูงเกินในกลุ่มเสี่ยงสูง</div></div>` : ""}
+    ${A.mpage ? `<div class="card"><h2>มะเร็งตับ (HBsAg บวก)</h2><div class="big">${A.mpage.score}<small>คะแนน mPAGE-B · กลุ่ม${A.mpage.group}</small></div>
+      <div class="muted">อายุ ${A.mpage.parts.age} · เพศ ${A.mpage.parts.sex} · เกล็ดเลือด ${A.mpage.parts.plt} · อัลบูมิน ${A.mpage.parts.alb} · เกณฑ์ ≤8 ต่ำ / 9–12 ปานกลาง / ≥13 สูง · AASLD แนะนำอัลตราซาวด์ ± AFP ทุก 6 เดือน</div></div>` : ""}
+    <div class="card"><h2>เมตาบอลิกซินโดรม</h2><div class="big">${A.metsyn.count}/5<small>${A.metsyn.count >= 3 ? "เข้าเกณฑ์" : "ไม่เข้าเกณฑ์"} (ต้องการ 3)</small></div>
+      <div class="muted">${A.metsyn.items.map(m => (m[1] === true ? "✓ " : m[1] === false ? "✗ " : "? ") + esc(m[0])).join("<br>")}</div></div>
+    <div class="card"><h2>ผู้มีสิทธิ์ดูข้อมูล</h2><table><tbody>${A.users.map(u => `<tr><td><b>${esc(u.name)}</b></td><td>${chip(u.role === "admin" ? "watch" : u.role === "viewer" ? "good" : "warn", u.role)}</td></tr>`).join("")}</tbody></table>
+      <div class="muted">เพิ่ม/อนุมัติคน: เปลี่ยนคอลัมน์ role ในแท็บ users ของ Google Sheet เป็น viewer หรือ admin</div></div></div>`;
+};
+
+/* ---------- router ---------- */
+function render(page, push = true){
+  if (!P[page] || (page === "admin" && !S.admin)) page = "home";
+  $app.innerHTML = P[page]();
+  P[page].after && P[page].after();
+  if (push) { history.pushState({ page }, "", "?p=" + page); window.scrollTo(0, 0); }
+}
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; e.preventDefault(); render(g.dataset.go); });
+window.addEventListener("popstate", e => render((e.state && e.state.page) || "home", false));
+
+function screen(title, msg, btn){
+  $app.innerHTML = `<div class="center"><h1 style="font-size:26px">${title}</h1><div class="txt" style="max-width:420px">${msg}</div>${btn || ""}</div>`;
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  try {
+    let res;
+    if (window.__MOCK__) { res = window.__MOCK__; }          // ใช้ตอนทดสอบเท่านั้น
+    else {
+      await liff.init({ liffId: LIFF_ID });
+      if (new URLSearchParams(location.search).has("liff.state")) return; // LIFF กำลัง redirect ไปหน้าปลายทาง
+      if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+      const idToken = liff.getIDToken();
+      const r = await fetch(GAS_URL, { method:"POST", body: JSON.stringify({ idToken }) }); // text/plain: ไม่มี preflight
+      res = await r.json();
+      if (res.status === "invalid_token") { liff.logout(); liff.login({ redirectUri: location.href }); return; }
+    }
+    if (res.status === "pending") return screen("รอการอนุมัติ", `สวัสดีครับ ${esc(res.me && res.me.name)}<br>บัญชี LINE นี้ยังไม่ได้รับสิทธิ์ดูข้อมูล<br>แจ้งผู้ดูแลให้อนุมัติ แล้วเปิดใหม่อีกครั้ง`, `<button class="btn" onclick="location.reload()">ลองใหม่</button>`);
+    if (res.status === "blocked") return screen("ไม่มีสิทธิ์เข้าถึง", "บัญชีนี้ไม่ได้รับอนุญาตให้ดูข้อมูล");
+    if (res.status !== "ok") throw new Error(res.message || res.status);
+    S = { me: res.me, d: res.data, admin: res.admin || null };
+    const p = new URLSearchParams(location.search).get("p") || "home";
+    history.replaceState({ page: p }, "", location.search || "?p=home");
+    render(p, false);
+  } catch (err) {
+    screen("เปิดข้อมูลไม่ได้", "ตรวจสอบอินเทอร์เน็ต แล้วลองใหม่อีกครั้ง<div class='muted' style='margin-top:8px'>" + esc(err.message || err) + "</div>", `<button class="btn" onclick="location.reload()">ลองใหม่</button>`);
+  }
+}
+boot();
+</script>
+</body>
+</html>
